@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - WinStore</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                WinStore Admin
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Explore Store</a>
+                <a href="#" id="logoutBtn" class="hidden">Logout</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="admin-container">
+        
+        <!-- Login Card -->
+        <div id="loginCard" class="admin-card">
+            <h2 class="mb-20">Admin Authentication</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminEmail">Admin Email</label>
+                    <input type="email" id="adminEmail" required placeholder="admin@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn">Login to Dashboard</button>
+            </form>
+        </div>
+
+        <!-- Dashboard Content (Hidden by default) -->
+        <div id="dashboardContent" class="hidden">
+            <div class="admin-card">
+                <h2>Publish New Windows Application</h2>
+                <form id="appForm" class="mt-20">
+                    <input type="hidden" id="appId">
+                    <div class="form-group">
+                        <label for="appTitle">App Title</label>
+                        <input type="text" id="appTitle" required placeholder="e.g. Notepad++">
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="appVersion">Version</label>
+                            <input type="text" id="appVersion" required placeholder="1.0.0">
+                        </div>
+                        <div class="form-group">
+                            <label for="appFileSize">File Size</label>
+                            <input type="text" id="appFileSize" required placeholder="15.4 MB">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="appShortDesc">Short Description (Card preview)</label>
+                        <input type="text" id="appShortDesc" required placeholder="A brief one-line summary of the app.">
+                    </div>
+                    <div class="form-group">
+                        <label for="appFullDesc">Full Description</label>
+                        <textarea id="appFullDesc" rows="5" required placeholder="Detailed description of features and instructions..."></textarea>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="appExeUrl">Direct .EXE / GitHub Release URL</label>
+                            <input type="url" id="appExeUrl" placeholder="https://github.com/.../app.exe or Storage URL">
+                        </div>
+                        <div class="form-group">
+                            <label for="appVideoUrl">YouTube Video URL</label>
+                            <input type="url" id="appVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
+                        </div>
+                    </div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="appThumbnailFile">Upload Thumbnail Image</label>
+                            <input type="file" id="appThumbnailFile" accept="image/*">
+                        </div>
+                        <div class="form-group">
+                            <label for="appExeFile">Upload .EXE File directly (Optional Supabase Storage)</label>
+                            <input type="file" id="appExeFile" accept=".exe,.zip">
+                        </div>
+                    </div>
+                    <button type="submit" id="saveAppBtn" class="btn">Publish Application</button>
+                    <button type="button" id="cancelEditBtn" class="btn btn-secondary hidden">Cancel Edit</button>
+                </form>
+            </div>
+
+            <!-- Apps Management Table -->
+            <div class="admin-card">
+                <h2>Manage Uploaded Apps</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Version</th>
+                            <th>Downloads</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminAppsTableBody">
+                        <tr><td colspan="4" class="text-center">Loading apps...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 WinStore Admin Dashboard</p>
+        </div>
+    </footer>
+
+    <script src="supabase-config.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>

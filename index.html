@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WinStore - Free Windows Software Marketplace</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase JS Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                WinStore
+            </a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Explore</a>
+                <a href="admin.html">Admin Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Top Header Ad Placement (728x90 Leaderboard) -->
+    <div class="container">
+        <div class="ad-slot ad-leaderboard">
+            <span>728 x 90 Banner Ad Space</span>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Free Windows Software Marketplace</h1>
+            <p>Discover, explore, and safely download high-quality open source and freeware .exe applications for Windows.</p>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar">
+            <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" id="searchInput" placeholder="Search Windows apps (.exe)...">
+            </div>
+            <div class="sort-box">
+                <label for="sortSelect">Sort by:</label>
+                <select id="sortSelect">
+                    <option value="newest">Newest</option>
+                    <option value="downloads">Most Downloaded</option>
+                    <option value="rating">Highest Rated</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- App Cards Grid -->
+        <div id="appGrid" class="app-grid">
+            <!-- Dynamically populated via app.js -->
+        </div>
+
+        <!-- Inline Ad Placement -->
+        <div class="ad-slot ad-inline">
+            <span>728 x 90 Inline Ad Space</span>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 WinStore. All software hosted belongs to their respective creators. Built for Windows.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="supabase-config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
