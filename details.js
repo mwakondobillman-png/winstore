@@ -146,7 +146,8 @@ document.addEventListener('DOMContentLoaded', async () => {
             };
             const adScript = document.createElement('script');
             adScript.setAttribute('data-cfasync', 'false');
-            adScript.src = 'bauval.org';
+            adScript.src = 'https://' + 'bauval.org' + '/22/aa1e62c01d35147c6eb3e5b9fda8919b';
+
             sidebarAdContainer.appendChild(adScript);
         }
 
