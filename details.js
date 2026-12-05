@@ -129,10 +129,26 @@ document.addEventListener('DOMContentLoaded', async () => {
 
                 <!-- Sidebar Ad Placement (300x250) -->
                 <div class="ad-slot ad-sidebar">
-                    <span>300 x 250 Sidebar Ad</span>
+                    <div id="adsterra-sidebar-300x250"></div>
+
                 </div>
             </div>
         `;
+                // Load 300x250 Adsterra Sidebar Banner
+        const sidebarAdContainer = document.getElementById('adsterra-sidebar-300x250');
+        if (sidebarAdContainer) {
+            window.atOptions = {
+                'key': 'aa1e62c01d35147c6eb3e5b9fda8919b',
+                'format': 'iframe',
+                'height': 250,
+                'width': 300,
+                'params': {}
+            };
+            const adScript = document.createElement('script');
+            adScript.setAttribute('data-cfasync', 'false');
+            adScript.src = 'bauval.org';
+            sidebarAdContainer.appendChild(adScript);
+        }
 
         // Download Button Click Handler
         const downloadBtn = document.getElementById('downloadBtn');
